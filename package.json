@@ -1,0 +1,70 @@
+{
+  "name": "promptsize",
+  "version": "0.1.0",
+  "description": "size-limit for LLM prompts. Count the tokens in your prompt & context files, set budgets, and fail CI when a prompt grows past its limit.",
+  "type": "module",
+  "bin": {
+    "promptsize": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18.3"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "selfcheck": "node dist/cli.js",
+    "prepublishOnly": "pnpm run build"
+  },
+  "keywords": [
+    "llm",
+    "prompt",
+    "tokens",
+    "token-count",
+    "context-window",
+    "budget",
+    "size-limit",
+    "ci",
+    "openai",
+    "anthropic",
+    "gpt-tokenizer",
+    "prompt-engineering"
+  ],
+  "author": "Abdulmunim Jemal",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abdulmunimj/promptsize.git"
+  },
+  "homepage": "https://github.com/abdulmunimj/promptsize#readme",
+  "bugs": {
+    "url": "https://github.com/abdulmunimj/promptsize/issues"
+  },
+  "dependencies": {
+    "gpt-tokenizer": "^3.4.0",
+    "picocolors": "^1.1.1",
+    "tinyglobby": "^0.2.16"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "tsup": "^8.5.1",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.7"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}
