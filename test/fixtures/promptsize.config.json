@@ -1,0 +1,7 @@
+{
+  "tokenizer": "o200k_base",
+  "limits": [
+    { "name": "system prompt", "path": "prompts/system.md", "limit": "1k" },
+    { "name": "few-shot examples", "path": "prompts/examples/*.md", "limit": 200 }
+  ]
+}
