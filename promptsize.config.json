@@ -1,0 +1,10 @@
+{
+  "tokenizer": "o200k_base",
+  "limits": [
+    {
+      "name": "agent system prompt",
+      "path": "examples/agent-system-prompt.md",
+      "limit": "1k"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+name: promptsize
+description: Fail the build when an LLM prompt or context file grows past its token budget.
+branding:
+  icon: maximize-2
+  color: purple
+
+inputs:
+  config:
+    description: Path to the promptsize config file (default = auto-detect).
+    required: false
+    default: ""
+  version:
+    description: Version of promptsize to run via npx (e.g. "0.1.0", "latest").
+    required: false
+    default: latest
+  why:
+    description: Show the per-file token breakdown in the log.
+    required: false
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        args=()
+        if [ -n "${{ inputs.config }}" ]; then args+=(--config "${{ inputs.config }}"); fi
+        if [ "${{ inputs.why }}" = "true" ]; then args+=(--why); fi
+        npx --yes "promptsize@${{ inputs.version }}" "${args[@]}"
