@@ -110,7 +110,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: abdulmunimj/promptsize@v1
+      - uses: abdulmunimjemal/promptsize@v1
         with:
           why: "true"        # optional: per-file breakdown in the log
           # config: custom/path.json   # optional

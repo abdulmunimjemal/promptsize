@@ -27,7 +27,7 @@ const HELP = `
     1  one or more prompts over budget
     2  configuration or runtime error
 
-  ${pc.dim("Docs: https://github.com/abdulmunimj/promptsize")}
+  ${pc.dim("Docs: https://github.com/abdulmunimjemal/promptsize")}
 `;
 
 async function main(): Promise<number> {

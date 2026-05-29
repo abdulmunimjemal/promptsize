@@ -45,11 +45,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/abdulmunimj/promptsize.git"
+    "url": "git+https://github.com/abdulmunimjemal/promptsize.git"
   },
-  "homepage": "https://github.com/abdulmunimj/promptsize#readme",
+  "homepage": "https://github.com/abdulmunimjemal/promptsize#readme",
   "bugs": {
-    "url": "https://github.com/abdulmunimj/promptsize/issues"
+    "url": "https://github.com/abdulmunimjemal/promptsize/issues"
   },
   "dependencies": {
     "gpt-tokenizer": "^3.4.0",
