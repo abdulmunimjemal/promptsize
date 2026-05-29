@@ -114,8 +114,10 @@ jobs:
         with:
           why: "true"        # optional: per-file breakdown in the log
           # config: custom/path.json   # optional
-          # version: "0.1.0"           # optional, defaults to latest
 ```
+
+The Action is self-contained (no install step) and adds a job summary plus an
+inline `::error::` annotation for every prompt that's over budget.
 
 Or just run the CLI in any workflow: `npx promptsize`.
 
