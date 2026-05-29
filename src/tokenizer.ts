@@ -59,28 +59,28 @@ export function resolveEncoding(nameOrModel?: string): EncodingName {
   );
 }
 
+// Static imports (not lazy `import()`) so the whole tokenizer — encoding data
+// included — bundles into the single self-contained file the GitHub Action
+// runs. The startup cost of loading every encoding is negligible for a CI tool.
+import { encode as encodeO200k } from "gpt-tokenizer/encoding/o200k_base";
+import { encode as encodeCl100k } from "gpt-tokenizer/encoding/cl100k_base";
+import { encode as encodeP50k } from "gpt-tokenizer/encoding/p50k_base";
+import { encode as encodeR50k } from "gpt-tokenizer/encoding/r50k_base";
+
 type Encoder = (text: string) => number[];
 
-const loaders: Record<EncodingName, () => Promise<{ encode: Encoder }>> = {
-  o200k_base: () => import("gpt-tokenizer/encoding/o200k_base"),
-  cl100k_base: () => import("gpt-tokenizer/encoding/cl100k_base"),
-  p50k_base: () => import("gpt-tokenizer/encoding/p50k_base"),
-  r50k_base: () => import("gpt-tokenizer/encoding/r50k_base"),
+const ENCODERS: Record<EncodingName, Encoder> = {
+  o200k_base: encodeO200k,
+  cl100k_base: encodeCl100k,
+  p50k_base: encodeP50k,
+  r50k_base: encodeR50k,
 };
 
-const encoderCache = new Map<EncodingName, Encoder>();
-
-async function getEncoder(encoding: EncodingName): Promise<Encoder> {
-  const cached = encoderCache.get(encoding);
-  if (cached) return cached;
-  const mod = await loaders[encoding]();
-  encoderCache.set(encoding, mod.encode);
-  return mod.encode;
-}
-
-/** Count the tokens in `text` for a given encoding or model name. */
+/**
+ * Count the tokens in `text` for a given encoding or model name. Async for API
+ * stability (counting itself is synchronous under the hood).
+ */
 export async function countTokens(text: string, encodingOrModel?: string): Promise<number> {
   const encoding = resolveEncoding(encodingOrModel);
-  const encode = await getEncoder(encoding);
-  return encode(text).length;
+  return ENCODERS[encoding](text).length;
 }
